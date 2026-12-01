@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peças por marca | MC Autopeças Cursino</title>
+  <meta name="description" content="Escolha a marca do seu carro e veja faróis, para-choques e capôs originais em estoque na MC Autopeças Cursino. 30 marcas, do popular ao importado. Envio para todo o Brasil e América Latina.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://mcautopecascursino.com.br/pecas.html">
+  <link rel="icon" type="image/png" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+
+  <!-- prévia ao compartilhar no WhatsApp / redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="MC Autopeças Cursino">
+  <meta property="og:url" content="https://mcautopecascursino.com.br/pecas.html">
+  <meta property="og:title" content="Peças por marca | MC Autopeças Cursino">
+  <meta property="og:description" content="Faróis, para-choques, capôs e mais, novos e seminovos. Balcão na Av. do Cursino, WhatsApp e Mercado Livre. Envio para todo o Brasil e América Latina.">
+  <meta property="og:image" content="https://mcautopecascursino.com.br/img/logo.png">
+
+  <script>
+    (function () {
+      var t = localStorage.getItem('mc-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261201-17">
+</head>
+<body class="page-catalog">
+  <a class="skip" href="#showroom">Pular para as peças</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar" id="topo">
+    <a class="brand" href="index.html" aria-label="MC Autopeças Cursino, início">
+      <img src="img/logo-240.png" alt="MC Autopeças Cursino" width="240" height="159">
+    </a>
+
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="index.html#pecas">Destaques</a>
+      <a href="pecas.html" class="is-current" aria-current="page">Peças por marca</a>
+      <a href="index.html#como-comprar">Como comprar</a>
+      <a href="index.html#contato">Loja e contato</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" aria-label="Alternar modo claro e escuro" aria-pressed="true">
+        <svg viewBox="0 0 48 32" aria-hidden="true">
+          <path class="lamp" d="M18 4c-8 0-14 5.4-14 12s6 12 14 12h4V4h-4z"/>
+          <g class="rays">
+            <line x1="28" y1="8"  x2="44" y2="5"/>
+            <line x1="28" y1="16" x2="46" y2="16"/>
+            <line x1="28" y1="24" x2="44" y2="27"/>
+          </g>
+        </svg>
+        <span class="theme-label">Farol ligado</span>
+      </button>
+      <a class="btn btn-wa btn-sm" data-wa="Olá! Vim pelo site e quero consultar uma peça." href="#" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="catalog">
+    <!-- ============ CABEÇALHO DA PÁGINA ============ -->
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="page-head-inner">
+        <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a> <span aria-hidden="true">/</span> Peças por marca</nav>
+        <h1 id="page-title" class="page-title">Peças por marca</h1>
+        <p class="lead">Fotos reais de peças originais do estoque, que muda toda semana. Não achou a peça? A gente confere pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- ============ ESCOLHA DA MARCA ============ -->
+    <div class="brandpick" id="brandpick">
+      <div class="bp-inner">
+        <p class="bp-label" id="bp-label">Escolha a marca:</p>
+        <div class="bp-chips" id="bp-chips" role="group" aria-labelledby="bp-label"></div>
+        <div class="bp-pop" id="bp-pop" hidden>
+          <label class="sr-only" for="brand-search">Digite a marca do carro</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+          <input id="brand-search" type="search" placeholder="Digite a marca" autocomplete="off" enterkeyhint="search">
+          <ul class="finder-sug" id="bp-list" role="listbox" aria-label="Marcas" hidden></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ VITRINE DA MARCA ============ -->
+    <section class="section showroom" id="showroom" aria-labelledby="showroom-title" aria-live="polite">
+      <div class="showroom-head">
+        <div class="showroom-text">
+          <h2 class="showroom-title" id="showroom-title">Todas as peças</h2>
+          <p class="showroom-count" id="showroom-count"></p>
+        </div>
+        <a class="btn btn-red" id="showroom-cta" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir uma peça</span></a>
+      </div>
+      <div class="type-filter" id="type-filter" role="group" aria-label="Filtrar por tipo de peça" hidden></div>
+      <ul class="grid" id="grid"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="img/logo-240.png" alt="MC Autopeças Cursino" width="240" height="159" class="footer-logo" loading="lazy" decoding="async">
+        <p>Peças de lataria originais, novas e seminovas, para carros nacionais e importados.</p>
+      </div>
+      <div>
+        <h3>Comprar</h3>
+        <ul>
+          <li><a href="index.html#pecas">Destaques do estoque</a></li>
+          <li><a href="pecas.html">Peças por marca</a></li>
+          <li><a href="index.html#como-comprar">Como comprar</a></li>
+          <li><a href="https://www.mercadolivre.com.br/pagina/mc-auto-pecas-cursino" target="_blank" rel="noopener">Loja no Mercado Livre</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li><a data-wa="Olá! Vim pelo site e quero consultar uma peça." href="#" target="_blank" rel="noopener" data-wa-label>WhatsApp (11) 96625-6733</a></li>
+          <li><a data-email href="#">mcautopecas@hotmail.com</a></li>
+          <li><a href="index.html#como-comprar">Envio para Brasil e América Latina</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Loja física</h3>
+        <address>Av. do Cursino, 3000<br>Vila da Saúde, São Paulo, SP<br>CEP 04132-002</address>
+      </div>
+    </div>
+    <p class="footer-small">© <span id="year">2026</span> MC Autopeças Cursino</p>
+  </footer>
+
+  <!-- barra de compra fixa no celular -->
+  <nav class="buybar" aria-label="Comprar">
+    <a class="buybar-wa" data-wa="Olá! Vim pelo site e quero consultar uma peça." href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+      WhatsApp
+    </a>
+    <a class="buybar-ml" href="https://www.mercadolivre.com.br/pagina/mc-auto-pecas-cursino" target="_blank" rel="noopener">Mercado Livre</a>
+  </nav>
+
+  <a class="wa-float" data-wa="Olá! Vim pelo site e quero consultar uma peça." href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/>
+    </symbol>
+  </svg>
+
+  <script src="js/main.js?v=20261201-17" defer></script>
+</body>
+</html>
