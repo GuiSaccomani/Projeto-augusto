@@ -15,6 +15,7 @@
   /* ====== PEÇAS NO SITE ======
      Para adicionar uma peça: copie uma linha, troque os dados e coloque a foto em img/.
      destaque: true = aparece em "Destaques" (a primeira com destaque vira o card grande).
+     estado: 'Novo' ou 'Seminovo' (opcional; aparece na ficha da peça grande).
      A marca precisa ser escrita igual à lista BRANDS acima. */
   var PECAS = [
     { marca: 'Mercedes-Benz', peca: 'Farol', nome: 'Farol direito Mercedes GLC 63 AMG', anos: '', foto: 'img/farol-mercedes-glc63.jpg', w: 1290, h: 969, destaque: true },
@@ -358,16 +359,22 @@
 
   // peça principal da vitrine: foto grande e ficha ao lado
   function featureHTML(p) {
-    var specs = [['Marca', p.marca], ['Peça', p.peca], ['Ano', p.anos], ['Condição', 'Original']]
+    // ficha com o que o comprador quer saber e ainda não está no nome da peça
+    var lado = /direito/i.test(p.nome) ? 'Direito' : /esquerdo/i.test(p.nome) ? 'Esquerdo' : '';
+    var specs = [['Ano', p.anos], ['Lado', lado], ['Estado', p.estado], ['Procedência', 'Original'], ['Entrega', 'Retirada na loja ou envio']]
       .filter(function (r) { return r[1]; })
       .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+    // "ver mais da marca" só quando existe mais de uma peça dela no site
+    var more = countBy[p.marca] > 1
+      ? '<a class="btn btn-ghost" href="pecas.html#' + slug(p.marca) + '">Ver mais peças ' + esc(p.marca) + '</a>'
+      : '';
     return '<li class="card card-feature" style="view-transition-name:' + p.id + '">' + plateHTML(p, true) +
       '<div class="feature-info">' +
-            '<h3>' + esc(p.nome) + '</h3>' +
+      '<h3>' + esc(p.nome) + '</h3>' +
       '<dl class="specs">' + specs + '</dl>' +
       '<div class="feature-cta">' +
-      '<a class="btn btn-red" href="' + waLink(wantMsg(p)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Consultar preço no WhatsApp</a>' +
-      '<a class="btn btn-ghost" href="pecas.html#' + slug(p.marca) + '">Ver mais peças ' + esc(p.marca) + '</a>' +
+      '<a class="btn btn-red" href="' + waLink(wantMsg(p)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Consultar preço</a>' +
+      more +
       '</div></div></li>';
   }
 
@@ -400,6 +407,7 @@
     gridHome.innerHTML = (dest.length ? featureHTML(dest[0]) : '') +
       dest.slice(1).map(function (p) { return cardHTML(p); }).join('') + askHTML('', false);
     revealCards(gridHome);
+    document.querySelectorAll('[data-all-count]').forEach(function (a) { a.textContent = 'Ver todas as ' + PECAS.length + ' peças'; });
     bindTilt(gridHome);
   }
 

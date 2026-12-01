@@ -625,6 +625,10 @@ button { font: inherit; color: inherit; }
 .specs dt { font-size: .875rem; font-weight: 500; color: var(--muted); }
 .specs dd { margin: 0; font-weight: 650; }
 .feature-cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+.feature-cta .btn { max-width: 100%; }
+.specs div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* no computador o "ver todas" fica no topo; no celular, depois das peças */
+.pecas-all-end { display: none; }
 
 /* --- faixa "procurando outra peça?" --- */
 .card-ask {
@@ -926,6 +930,8 @@ button { font: inherit; color: inherit; }
   .how-cta .btn { width: 100%; }
   .section-head-row { grid-template-columns: 1fr; }
   .section-head-row .btn { width: 100%; }
+  .pecas-all-top { display: none; }
+  .pecas-all-end { display: flex; width: 100%; margin-top: .75rem; }
 
 }
 
