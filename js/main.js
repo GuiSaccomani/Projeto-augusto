@@ -56,19 +56,23 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  /* ---------- tema (farol ligado = escuro) ---------- */
+  /* ---------- tema: farol aceso = modo escuro ---------- */
   var toggle = document.querySelector('.theme-toggle');
-  var label = document.querySelector('.theme-label');
   function syncToggle() {
     var dark = root.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-pressed', String(dark));
-    if (label) label.textContent = dark ? 'Farol ligado' : 'Farol desligado';
+    // farol alto aceso = modo escuro; o rótulo diz o que o clique faz
+    var txt = dark ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
+    toggle.setAttribute('aria-label', txt);
+    toggle.title = txt;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = dark ? '#000000' : '#e9eaec';
   }
   syncToggle();
+  toggle.addEventListener('animationend', function () { toggle.classList.remove('turning'); });
   toggle.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (!reduce) { toggle.classList.remove('turning'); void toggle.offsetWidth; toggle.classList.add('turning'); }
     function apply() {
       root.setAttribute('data-theme', next);
       localStorage.setItem('mc-theme', next);

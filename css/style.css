@@ -166,26 +166,27 @@ button { font: inherit; color: inherit; }
 
 .topbar-actions { display: flex; align-items: center; gap: .75rem; }
 
+/* botão de tema: volante; ao trocar o tema ele gira, como quem vira a direção */
 .theme-toggle {
-  display: inline-flex; align-items: center; gap: .55rem;
-  height: 42px; padding: 0 .9rem 0 .7rem;
-  border-radius: 999px; border: 1.5px solid var(--line);
+  display: inline-grid; place-items: center;
+  width: 42px; height: 42px; padding: 0;
+  border-radius: 50%; border: 1.5px solid var(--line);
   background: transparent; color: var(--ink);
-  font-size: .875rem; font-weight: 550;
   cursor: pointer; transition: border-color .3s;
 }
 .theme-toggle:hover { border-color: var(--ink); }
-.theme-toggle svg { width: 30px; height: 20px; overflow: visible; }
-.theme-toggle .lamp { fill: currentColor; }
-.theme-toggle .rays line {
-  stroke: var(--xenon); stroke-width: 3; stroke-linecap: round;
-  stroke-dasharray: 20; stroke-dashoffset: 0;
-  transition: stroke-dashoffset .5s var(--ease-out), opacity .3s;
-  filter: drop-shadow(0 0 3px var(--xenon));
-}
-.theme-toggle .rays line:nth-child(2) { transition-delay: .05s; }
-.theme-toggle .rays line:nth-child(3) { transition-delay: .1s; }
-[data-theme="light"] .theme-toggle .rays line { stroke-dashoffset: 20; opacity: 0; }
+.theme-toggle { view-transition-name: theme-toggle; }
+.theme-toggle svg { width: 22px; height: 22px; transition: transform .4s var(--spring); }
+.theme-toggle:hover svg { transform: rotate(-14deg); }
+.tt-rim { fill: none; stroke: currentColor; stroke-width: 2.2; }
+.tt-hub { fill: currentColor; }
+.tt-spokes { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+/* volante sempre na mesma posição; ao trocar o tema ele dá uma volta inteira */
+.theme-toggle.turning svg { animation: wheel-turn .8s cubic-bezier(.3, 0, .2, 1); }
+@keyframes wheel-turn { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+/* o volante fica fora da "foto" da troca de tema, senão o giro some */
+::view-transition-old(theme-toggle) { display: none; }
+::view-transition-new(theme-toggle) { animation: none; }
 
 .menu-btn { display: none; }
 
@@ -813,8 +814,6 @@ button { font: inherit; color: inherit; }
    RESPONSIVO
    ========================================================= */
 @media (max-width: 1060px) {
-  .theme-label { display: none; }
-  .theme-toggle { padding: 0 .7rem; }
 
   .hero { min-height: 0; padding-top: 128px; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); }
