@@ -552,6 +552,7 @@ button { font: inherit; color: inherit; }
   position: relative; margin: 0;
   aspect-ratio: 4 / 3;
   display: grid; place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr); /* a foto cabe inteira, mesmo as altas (portas, paralamas) */
   overflow: hidden; isolation: isolate;
   background:
     radial-gradient(ellipse 42% 7% at 50% 86%, rgba(0, 0, 0, .2), transparent 70%),

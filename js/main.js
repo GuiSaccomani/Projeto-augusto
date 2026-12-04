@@ -18,6 +18,13 @@
      estado: 'Novo' ou 'Seminovo' (opcional; aparece na ficha da peça grande).
      A marca precisa ser escrita igual à lista BRANDS acima. */
   var PECAS = [
+    { marca: 'Jeep', peca: 'Lanterna', nome: 'Lanterna direita Jeep Renegade LED', anos: '2023–2026', foto: 'img/lanterna-jeep-renegade.jpg', w: 1175, h: 1028 },
+    { marca: 'BMW', peca: 'Lanterna', nome: 'Lanterna direita de canto BMW X1', anos: '2015–2019', foto: 'img/lanterna-bmw-x1.jpg', w: 1176, h: 763 },
+    { marca: 'Volkswagen', peca: 'Paralama', nome: 'Paralama esquerdo Volkswagen Tera', anos: '2025–2027', foto: 'img/paralama-vw-tera.jpg', w: 887, h: 1178 },
+    { marca: 'Renault', peca: 'Paralama', nome: 'Paralama direito Renault Captur', anos: '2017–2021', foto: 'img/paralama-renault-captur.jpg', w: 651, h: 696 },
+    { marca: 'Dodge / RAM', peca: 'Porta', nome: 'Porta dianteira direita RAM Rampage', anos: '2023–2026', foto: 'img/porta-ram-rampage.jpg', w: 1174, h: 1177 },
+    { marca: 'Fiat', peca: 'Porta', nome: 'Porta dianteira esquerda Fiat Fastback', anos: '2023–2025', foto: 'img/porta-fiat-fastback.jpg', w: 1178, h: 995 },
+    { marca: 'Mercedes-Benz', peca: 'Para-choque', nome: 'Para-choque dianteiro Mercedes C200', anos: '2021–2024', foto: 'img/parachoque-mercedes-c200.jpg', w: 1178, h: 447 },
     { marca: 'Mercedes-Benz', peca: 'Farol', nome: 'Farol direito Mercedes GLC 63 AMG', anos: '', foto: 'img/farol-mercedes-glc63.jpg', w: 1290, h: 969, destaque: true },
     { marca: 'BYD', peca: 'Para-choque', nome: 'Para-choque dianteiro BYD Song Plus', anos: '2023–2024', foto: 'img/parachoque-byd-song.jpg', w: 1280, h: 496, destaque: true },
     { marca: 'Toyota', peca: 'Farol', nome: 'Farol esquerdo Toyota Corolla Cross LED', anos: '2021–2024', foto: 'img/farol-corolla-cross.jpg', w: 1280, h: 603, destaque: true },
@@ -340,7 +347,7 @@
   var countBy = {};
   PECAS.forEach(function (p, i) { p.id = 'p' + i; countBy[p.marca] = (countBy[p.marca] || 0) + 1; });
   var withStock = BRANDS.filter(function (b) { return countBy[b]; });
-  var PART_TYPES = ['Farol', 'Para-choque', 'Capô', 'Porta', 'Lanterna'];
+  var PART_TYPES = ['Farol', 'Lanterna', 'Para-choque', 'Capô', 'Paralama', 'Porta'];
   function brandFromSlug(s) { return BRANDS.filter(function (b) { return slug(b) === s; })[0] || null; }
 
   var WA_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
@@ -364,7 +371,7 @@
   // peça principal da vitrine: foto grande e ficha ao lado
   function featureHTML(p) {
     // ficha com o que o comprador quer saber e ainda não está no nome da peça
-    var lado = /direito/i.test(p.nome) ? 'Direito' : /esquerdo/i.test(p.nome) ? 'Esquerdo' : '';
+    var lado = /direit[oa]/i.test(p.nome) ? 'Direito' : /esquerd[oa]/i.test(p.nome) ? 'Esquerdo' : '';
     var specs = [['Ano', p.anos], ['Lado', lado], ['Estado', p.estado], ['Procedência', 'Original'], ['Entrega', 'Retirada na loja ou envio']]
       .filter(function (r) { return r[1]; })
       .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
