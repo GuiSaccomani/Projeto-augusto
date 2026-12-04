@@ -18,6 +18,12 @@
      estado: 'Novo' ou 'Seminovo' (opcional; aparece na ficha da peça grande).
      A marca precisa ser escrita igual à lista BRANDS acima. */
   var PECAS = [
+    { marca: 'Jeep', peca: 'Alma (viga)', nome: 'Alma (viga) dianteira Jeep Renegade', anos: '2015–2021', foto: 'img/alma-jeep-renegade.jpg', w: 1176, h: 271 },
+    { marca: 'Volkswagen', peca: 'Para-choque', nome: 'Para-choque traseiro Volkswagen T‑Cross', anos: '2024–2026', foto: 'img/parachoque-tras-vw-tcross.jpg', w: 1178, h: 443 },
+    { marca: 'Chevrolet', peca: 'Para-choque', nome: 'Para-choque traseiro Chevrolet Onix', anos: '2017–2020', foto: 'img/parachoque-tras-onix.jpg', w: 1176, h: 423 },
+    { marca: 'Volkswagen', peca: 'Painel frontal', nome: 'Painel frontal Volkswagen T‑Cross', anos: '2019–2024', foto: 'img/painel-frontal-vw-tcross.jpg', w: 549, h: 356 },
+    { marca: 'Peugeot', peca: 'Painel frontal', nome: 'Painel frontal Peugeot 206 / 207 com ar', anos: '1999–2006', foto: 'img/painel-frontal-peugeot-206.jpg', w: 657, h: 365 },
+    { marca: 'BYD', peca: 'Alma (viga)', nome: 'Alma (viga) dianteira BYD Seal', anos: '2023–2026', foto: 'img/alma-byd-seal.jpg', w: 1176, h: 209 },
     { marca: 'Jeep', peca: 'Lanterna', nome: 'Lanterna direita Jeep Renegade LED', anos: '2023–2026', foto: 'img/lanterna-jeep-renegade.jpg', w: 1175, h: 1028 },
     { marca: 'BMW', peca: 'Lanterna', nome: 'Lanterna direita de canto BMW X1', anos: '2015–2019', foto: 'img/lanterna-bmw-x1.jpg', w: 1176, h: 763 },
     { marca: 'Volkswagen', peca: 'Paralama', nome: 'Paralama esquerdo Volkswagen Tera', anos: '2025–2027', foto: 'img/paralama-vw-tera.jpg', w: 887, h: 1178 },
